@@ -1,0 +1,412 @@
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,500');
+
+* {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  text-decoration: none;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  left: -250px; /* default tertutup */
+  width: 250px;
+  height: 100%;
+  background: #042331;
+  transition: all .5s ease;
+}
+
+.sidebar header {
+  font-size: 22px;
+  color: white;
+  line-height: 70px;
+  text-align: center;
+  background: #063146;
+  user-select: none;
+}
+
+.sidebar ul a {
+  display: block;
+  line-height: 65px;
+  font-size: 20px;
+  color: white;
+  padding-left: 40px;
+  box-sizing: border-box;
+  border-bottom: 1px solid black;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  transition: .4s;
+}
+
+.sidebar ul a i {
+  margin-right: 16px;
+}
+
+ul li:hover a {
+  padding-left: 50px;
+}
+
+/* ===== TOGGLE BUTTON ===== */
+#check {
+  display: none;
+}
+
+label #btn,
+label #cancel {
+  position: fixed;
+  background: #042331;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all .5s ease;
+}
+
+label #btn {
+  left: 40px;
+  top: 25px;
+  font-size: 35px;
+  color: white;
+  padding: 6px 12px;
+}
+
+label #cancel {
+  z-index: 1111;
+  left: -195px;
+  top: 17px;
+  font-size: 30px;
+  color: #0a5275;
+  padding: 4px 9px;
+}
+
+/* ===== CHECKBOX HACK ===== */
+#check:checked ~ .sidebar {
+  left: 0;
+}
+
+#check:checked ~ label #btn {
+  left: 250px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#check:checked ~ label #cancel {
+  left: 195px;
+}
+
+#check:checked ~ section {
+  margin-left: 250px;
+}
+
+/* ===== SECTION ===== */
+section {
+  background: url(bg.jpg) no-repeat;
+  background-position: center;
+  background-size: cover;
+  height: 100vh;
+  transition: all 0.5s;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1300px) {
+  .sidebar {
+    left: -250px;
+  }
+
+  #check:checked ~ .sidebar {
+    left: 0;
+  }
+
+  #check:checked ~ section {
+    margin-left: 250px;
+  }
+}
+
+@media (max-width: 500px) {
+  /* Section di layar kecil */
+  section {
+    left: -150px;
+  }
+
+  /* Sidebar di layar kecil */
+  .sidebar {
+    position: fixed;
+    left: -250px;
+    width: 150px;
+    height: 100%;
+    background: #042331;
+    transition: all .5s ease;
+  }
+
+  .sidebar header {
+    font-size: 17px;
+    color: white;
+    line-height: 50px;
+    text-align: center;
+    background: #063146;
+    user-select: none;
+  }
+
+  .sidebar ul a {
+    display: block;
+    width: 100%;
+    line-height: 50px;
+    font-size: 15px;
+    color: white;
+    padding-left: 20px;
+    box-sizing: border-box;
+    border-bottom: 1px solid black;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    transition: .4s;
+  }
+
+  ul li:hover a {
+    padding-left: 30px;
+  }
+
+  .sidebar ul a i {
+    margin-right: 6px;
+  }
+
+  #check:checked ~ .sidebar {
+    left: 0;
+  }
+
+  #check:checked ~ section {
+    margin-left: 150px;
+  }
+
+  #check:checked ~ label #cancel {
+    left: 150px;
+    color: white;
+    font-size: 10px;
+  }
+
+  label #btn {
+    font-size: 25px;
+    left: 20px;
+    top: 15px;
+  }
+}
+
+/* ===== KONTEN ===== */
+.content {
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.8);
+  margin: 20px;
+  border-radius: 10px;
+  margin-bottom: 60px;
+  display: none; /* Semua section tersembunyi */
+  text-align: center;
+}
+
+.content.active {
+  display: block; /* Section aktif tampil */
+}
+
+.content h1 {
+  margin-bottom: 15px;
+  font-size: 28px;
+  color: #042331;
+}
+
+.content p,
+.content ul {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #042331;
+}
+
+/* ===== BANNER ===== */
+.banner {
+  width: 30%;
+  max-height:  auto;
+  overflow: hidden;
+  border-radius: 15px;
+  margin: 20px 0;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s ease;
+  border-radius: 15px;
+}
+
+.banner img:hover {
+  transform: scale(1.1);
+}
+
+/* ===== PRODUK ===== */
+.produk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 10px;
+  transition: transform 0.3s, filter 0.3s;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card:hover {
+  transform: scale(1.05) rotate(1deg);
+  filter: brightness(1.2);
+}
+
+.card h3,
+.card p {
+  margin: 10px 0;
+}
+
+.card button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  background: #0a5275;
+  color: white;
+  cursor: pointer;
+}
+
+/* ===== KATEGORI ===== */
+.kategori table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.kategori th {
+  border: 2px solid white;
+  padding: 20px;
+  background: rgba(0,0,0,0.4);
+}
+
+/* ===== EVENT ===== */
+.event-card {
+  background: rgba(0,0,0,0.5);
+  margin: 15px auto;
+  padding: 20px;
+  max-width: 600px;
+  border-radius: 10px;
+}
+
+/* ===== ABOUT ===== */
+.about img {
+  margin-top: 20px;
+  border-radius: 50%;
+}
+
+/* ===== SERVICES ===== */
+.service-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.service {
+  background: rgba(0,0,0,0.4);
+  padding: 20px;
+  border-radius: 10px;
+  min-width: 200px;
+}
+
+.service i {
+  margin-right: 10px;
+}
+
+/* ===== CONTACT ===== */
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 400px;
+  margin: 0 auto 20px;
+}
+
+.contact input,
+.contact textarea {
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+}
+
+.contact button {
+  padding: 10px;
+  background: #0a5275;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.contact .info {
+  font-size: 16px;
+}
+
+/* ===== KATEGORI ===== */
+.kategori-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px auto;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.kategori-table th,
+.kategori-table td {
+  border: 1px solid #042331;
+  padding: 12px;
+  text-align: left;
+  color: #042331;
+  font-size: 16px;
+}
+
+.kategori-table th {
+  background: #042331;
+  color: white;
+  font-size: 18px;
+}
+
+.kategori-table tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.kategori-table tr:hover {
+  background: rgba(10, 82, 117, 0.2);
+}
+
+/* Gaya default tombol-link untuk link dan visited */
+.tombol-link:link,
+.tombol-link:visited {
+    display: inline-block;
+    background-color: blue;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+/* Efek saat hover */
+.tombol-link:hover {
+    background-color: green;
+}
+
+/* Efek saat tombol diklik */
+.tombol-link:active {
+    background-color: black;
+}
+

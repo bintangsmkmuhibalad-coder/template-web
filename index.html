@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Saya</title>
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Checkbox hack untuk toggle sidebar -->
+  <input type="checkbox" id="check">
+  <label for="check">
+    <i class="fas fa-bars" id="btn"></i>
+    <i class="fas fa-times" id="cancel"></i>
+  </label>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <header>toko online bintang</header>
+    <ul>
+      <li><a href="#" onclick="showSection('beranda')"><i class="fa fa-qrcode"></i> Beranda</a></li>
+      <li><a href="#" onclick="showSection('allproduk')"><i class="fa fa-cart-arrow-down"></i> All Produk</a></li>
+      <li><a href="#" onclick="showSection('kategori')"><i class="fa fa-stream"></i> Kategori</a></li>
+      <li><a href="#" onclick="showSection('event')"><i class="fa fa-calendar-week"></i> Events</a></li>
+      <li><a href="#" onclick="showSection('about')"><i class="fa fa-question-circle"></i> About</a></li>
+      <li><a href="#" onclick="showSection('services')"><i class="fa fa-sliders-h"></i> Service</a></li>
+      <li><a href="#" onclick="showSection('contact')"><i class="fa fa-envelope"></i> Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Konten -->
+  <section id="content">
+    <!-- BERANDA -->
+    <div id="beranda" class="content active">
+      <h1>Toko Online bintang</h1>
+      <div class="banner">
+        <img src="toko online bintang.jpeg" alt="logo Website">
+      </div>
+      <p>Selamat datang di website kami. Temukan berbagai produk menarik dengan efek visual keren menggunakan CSS.</p>
+    </div>
+
+    <!-- ALL PRODUK -->
+    <div id="allproduk" class="content">
+      <h1>Semua Produk</h1>
+      <div class="produk-grid">
+        <div class="card">
+          <img src="all elektronik.jpg" alt="Produk 1">
+          <h3> all elektronik</h3>
+          <p>Rp500.000</p>
+          <button>Beli</button>
+        </div>
+        <div class="card">
+          <img src="all fashion.jpg" alt="Produk 2">
+          <h3>all fashion</h3>
+          <p>Rp150.000</p>
+          <button>Beli</button>
+        </div>
+        <div class="card">
+          <img src="all aksesoris.jpg" alt="Produk 3">
+          <h3>all Aksesoris</h3>
+          <p>Rp350.000</p>
+          <button>Beli</button>
+        </div>
+        <div class="card">
+          <img src="all software.jpg" alt="Produk 4">
+          <h3>all Software</h3>
+          <p>Rp300.000</p>
+          <button>Beli</button>
+        </div>
+        <div class="card">
+          <img src="jasa desain.png" alt="Produk 4">
+          <h3>all jasa Desain</h3>
+          <p>Rp200.000</p>
+          <button>Beli</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KATEGORI -->
+    <div id="kategori" class="content">
+      <h1>Kategori Produk</h1>
+      <table class="kategori-table">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Kategori</th>
+            <th>Deskripsi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Elektronik</td>
+            <td>Handphone, Laptop, TV, dan perangkat lainnya</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Fashion</td>
+            <td>Pakaian, Sepatu, Tas, Aksesoris fashion</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Aksesoris</td>
+            <td>Jam tangan, Perhiasan, Aksesoris gadget</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Software</td>
+            <td>Aplikasi, Sistem operasi, Tools produktivitas</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Jasa Desain</td>
+            <td>Desain grafis, Logo, Banner, gambar</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- EVENT -->
+    <div id="event" class="content">
+      <h1>Event & Promo</h1>
+      <div class="event-card">Promo Merdeka: Diskon 50% untuk semua produk</div>
+      <div class="event-card">Event Workshop CSS Animation</div>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="about" class="content">
+      <h1>Tentang Kami</h1>
+      <p>Website ini dibuat untuk mendemonstrasikan efek CSS pada gambar. Dibuat oleh siswa SMK jurusan RPL sebagai bagian dari pembelajaran HTML & CSS.</p>
+      <img src="muhi.jpg" alt="Logo Tim">
+    </div>
+
+    <!-- SERVICES -->
+    <div id="services" class="content">
+      <h1>Layanan Kami</h1>
+      <div class="service-list">
+        <div class="service"><i class="fa fa-globe"></i> Pembuatan Website</div>
+        <div class="service"><i class="fa fa-paint-brush"></i> Jasa Desain Grafis</div>
+        <div class="service"><i class="fa fa-gamepad"></i> Pembuatan Game Interaktif</div>
+        <div class="service"><i class="fa fa-laptop"></i> Konsultasi IT</div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="contact" class="content">
+      <h1>Kontak Kami</h1>
+      <form>
+        <input type="text" placeholder="Nama" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Pesan"></textarea>
+        <button type="submit">Kirim</button>
+      </form>
+      <div class="info">
+        <p>Alamat: SMK muhi yk</p>
+        <p>Telp/WA: 0831-2324-3445</p>
+        <p>Email: bintangsmkmuhibalad@gmail.com</p>
+        <p>Sosial Media: FB | IG | YouTube | TikTok</p>
+        <br>
+        <a href="https://www.YouTube" class="tombol-link">YouTube</a>
+        <a href="https://www.TikTok.com" class="tombol-link">TikTok</a>
+        <a href="https://www.instagram.com" class="tombol-link">instagram</a>
+        <a href="https://www.facebook.com" class="tombol-link">facebook</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Script -->
+  <script>
+    function showSection(id) {
+      // Sembunyikan semua dulu
+      document.querySelectorAll('.content').forEach(sec => sec.classList.remove('active'));
+
+      if (id === "all") {
+        // tampilkan semua
+        document.querySelectorAll('.content').forEach(sec => sec.classList.add('active'));
+      } else {
+        // tampilkan sesuai id
+        document.getElementById(id).classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
